@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julekalender – dagens trekning</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(ellipse at top, #16335c 0%, #0b1d36 65%) fixed;
+    color: #fff; font-family: "Segoe UI", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    padding: 12px; box-sizing: border-box; overflow: hidden;
+  }
+  #draw {
+    max-width: 100%; max-height: calc(100vh - 70px); height: auto;
+    image-rendering: pixelated;            /* keep the pixel art crisp when scaled up */
+    border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.5);
+    display: none;
+  }
+  #waiting { display: none; text-align: center; font-size: 22px; line-height: 1.5; }
+  button {
+    font: 600 15px "Segoe UI", sans-serif; color: #fff; background: #c62828;
+    border: 2px solid #d4a62a; border-radius: 8px; padding: 8px 18px; cursor: pointer;
+  }
+  button:hover { background: #9e1b1b; }
+</style>
+</head>
+<body>
+  <img id="draw" alt="Dagens julekalender-trekning">
+  <div id="waiting">🎄<br>Dagens trekning kommer snart!<br><small>Prøv igjen om litt.</small></div>
+  <button id="again">↻ Se trekningen på nytt</button>
+<script>
+  // Loads dagens.gif fresh every time (so it always starts from the beginning and is never an old copy).
+  const img = document.getElementById("draw");
+  const waiting = document.getElementById("waiting");
+  function play() {
+    const probe = new Image();
+    probe.onload = () => { img.src = probe.src; img.style.display = "block"; waiting.style.display = "none"; };
+    probe.onerror = () => { img.style.display = "none"; waiting.style.display = "block"; };
+    probe.src = "dagens.gif?v=" + Date.now();
+  }
+  document.getElementById("again").addEventListener("click", play);
+  play();
+</script>
+</body>
+</html>
